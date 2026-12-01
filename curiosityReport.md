@@ -92,7 +92,7 @@ Now, for the traffic routing, you can set up a Komodo Stack that runs Caddy on t
 
 And if you follow all of those simple steps, and have exactly the same situation as me, you too, can manage all of your docker containers in one place, get alerts when things go down, and have a build pipeline set up for a simple web app!
 
-The Takeaways
+## The Takeaways
 
 Komodo rocks! I highly recommend it.
 

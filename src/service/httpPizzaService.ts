@@ -7,7 +7,7 @@ import {
   User,
   UserList,
   Menu,
-  Order,
+  OrderRequest,
   Endpoints,
   OrderResponse,
   JWTPayload,
@@ -115,8 +115,13 @@ class HttpPizzaService implements PizzaService {
     return this.callEndpoint("/api/order");
   }
 
-  async order(order: Order): Promise<OrderResponse> {
-    return this.callEndpoint("/api/order", "POST", order);
+  async order(order: OrderRequest): Promise<OrderResponse> {
+    const request: OrderRequest = {
+      storeId: order.storeId,
+      franchiseId: order.franchiseId,
+      items: order.items.map(({ menuId }) => ({ menuId })),
+    };
+    return this.callEndpoint("/api/order", "POST", request);
   }
 
   async verifyOrder(jwt: string): Promise<JWTPayload> {

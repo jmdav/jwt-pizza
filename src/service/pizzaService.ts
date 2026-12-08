@@ -38,6 +38,12 @@ type Order = {
   items: OrderItem[];
 };
 
+type OrderRequest = {
+  franchiseId: string;
+  storeId: string;
+  items: { menuId: string }[];
+};
+
 type OrderResponse = {
   order: Order;
   jwt: string;
@@ -112,7 +118,7 @@ interface PizzaService {
   deleteUser(user: User): Promise<void>;
   getMenu(): Promise<Menu>;
   getOrders(user: User): Promise<OrderHistory>;
-  order(order: Order): Promise<OrderResponse>;
+  order(order: OrderRequest): Promise<OrderResponse>;
   verifyOrder(jwt: string): Promise<JWTPayload>;
   getFranchise(user: User): Promise<Franchise[]>;
   createFranchise(franchise: Franchise): Promise<Franchise>;
@@ -137,6 +143,7 @@ export {
   Pizza,
   OrderHistory,
   Order,
+  OrderRequest,
   Franchise,
   FranchiseList,
   Store,
